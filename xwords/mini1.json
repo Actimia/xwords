@@ -1,0 +1,50 @@
+{
+    "title": "Mini #1",
+    "grid": {
+        "data": [
+            "Block",
+            "Block",
+            { "Letter": "C" },
+            { "Letter": "S" },
+            { "Letter": "S" },
+            "Block",
+            { "Letter": "J" },
+            { "Letter": "A" },
+            { "Letter": "C" },
+            { "Letter": "K" },
+            { "Letter": "L" },
+            { "Letter": "A" },
+            { "Letter": "N" },
+            { "Letter": "A" },
+            { "Letter": "I" },
+            { "Letter": "S" },
+            { "Letter": "P" },
+            { "Letter": "O" },
+            { "Letter": "T" },
+            "Block",
+            { "Letter": "D" },
+            { "Letter": "E" },
+            { "Letter": "E" },
+            "Block",
+            "Block"
+        ],
+        "height": 5,
+        "width": 5
+    },
+    "across_clues": {
+        "1": "Web styling language",
+        "4": "Captain __ Sparrow",
+        "5": "Hawaiian porch",
+        "6": "Classic dog name",
+        "7": "Head of Development"
+    },
+    "down_clues": {
+        "1": "Paddled craft",
+        "2": "Jazz singing style",
+        "3": "Go downhill",
+        "4": "Hijink",
+        "5": "\"Acid\""
+    },
+    "across_clue_cells": { "0/3": 6, "2/0": 1, "1/1": 4, "0/4": 7, "0/2": 5 },
+    "down_clue_cells": { "1/1": 4, "0/2": 5, "3/0": 2, "2/0": 1, "4/0": 3 }
+}

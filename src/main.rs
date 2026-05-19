@@ -2,8 +2,7 @@
 // need dioxus
 use dioxus::prelude::*;
 
-use components::Hero;
-use xwords_dx::Crossword;
+use xwords::Game;
 
 use crate::components::XWord;
 
@@ -11,6 +10,7 @@ mod components;
 
 const FAVICON: Asset = asset!("/assets/favicon.ico");
 const MAIN_CSS: Asset = asset!("/assets/style/main.css");
+const DEFAULT_GAME: &str = include_str!("../xwords/mini1.json");
 
 fn main() {
     dioxus::launch(App);
@@ -18,34 +18,14 @@ fn main() {
 
 #[component]
 fn App() -> Element {
-    let mut xword = use_signal(|| Crossword::new(5, 5));
-
-    xword.with_mut(|xword| {
-        xword.toggle_block();
-        xword.set_cursor(1, 0);
-        xword.toggle_block();
-        xword.set_cursor(0, 1);
-        xword.toggle_block();
-        xword.set_cursor(4, 2);
-        xword.toggle_block();
-        xword.set_cursor(2, 2);
-
-        xword
-            .across_clues
-            .insert(6, "Hawker state college town".into());
-        xword.set_letter('E');
-        xword.set_letter('S');
-        xword.set_cursor(2, 2)
+    let game = use_signal(|| {
+        let xword = serde_json::from_str(DEFAULT_GAME).unwrap();
+        Game::new(xword)
     });
 
     rsx! {
         document::Link { rel: "icon", href: FAVICON }
         document::Link { rel: "stylesheet", href: MAIN_CSS }
-
-
-        Hero {}
-
-        XWord { xword }
-
+        XWord { game }
     }
 }
